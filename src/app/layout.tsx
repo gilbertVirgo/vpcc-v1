@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { Analytics } from "@/components/analytics/analytics";
+import { CarolsBanner } from "@/components/carols/carols-promo";
 import { Footer } from "@/components/layout/footer";
 import { Navigation } from "@/components/layout/navigation";
 import { SiteNotice } from "@/components/layout/site-notice";
@@ -95,6 +96,7 @@ export default async function RootLayout({
 			<body className="flex min-h-dvh flex-col">
 				<SkipLink />
 				<Navigation links={settings.navigation} cta={settings.navCta} />
+				<CarolsBanner now={now} />
 				{/* Below the sticky bar, above the page: it scrolls away like
 				    content rather than eating height on every screen. */}
 				<SiteNotice notice={settings.notice} now={now} />

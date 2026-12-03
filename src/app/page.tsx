@@ -3,6 +3,10 @@ import { SliceZone } from "@prismicio/react";
 import type { Metadata } from "next";
 
 import {
+	CarolsAdvert,
+	isCarolsPromoOn,
+} from "@/components/carols/carols-promo";
+import {
 	Button,
 	Container,
 	Heading,
@@ -82,12 +86,36 @@ export default async function HomePage() {
 		);
 	}
 
+	const context = sliceContext();
+
+	if (!isCarolsPromoOn(context.now)) {
+		return (
+			<main id="main">
+				<SliceZone
+					slices={page.data.slices}
+					components={components}
+					context={context}
+				/>
+			</main>
+		);
+	}
+
+	/* The carols card goes straight after the page header, as events do on
+	   What's On — see app/[uid]/page.tsx. */
+	const lead = page.data.slices[0]?.slice_type === "page_header" ? 1 : 0;
+
 	return (
 		<main id="main">
 			<SliceZone
-				slices={page.data.slices}
+				slices={page.data.slices.slice(0, lead)}
 				components={components}
-				context={sliceContext()}
+				context={context}
+			/>
+			<CarolsAdvert now={context.now} />
+			<SliceZone
+				slices={page.data.slices.slice(lead)}
+				components={components}
+				context={context}
 			/>
 		</main>
 	);
