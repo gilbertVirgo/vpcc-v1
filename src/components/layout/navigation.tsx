@@ -103,7 +103,7 @@ export function Navigation({ links, cta }: NavigationProps) {
 				>
 					<NextLink
 						href="/"
-						className="text-accent transition-opacity duration-fast ease-standard hover:opacity-80"
+						className="text-logo transition-opacity duration-fast ease-standard hover:opacity-80"
 					>
 						<Logo className="size-10 sm:size-11" />
 					</NextLink>
@@ -158,7 +158,7 @@ export function Navigation({ links, cta }: NavigationProps) {
 			>
 				<div className="flex h-full flex-col">
 					<div className="flex h-18 shrink-0 items-center justify-between gutter">
-						<Logo className="size-10 text-accent" title="" />
+						<Logo className="size-10 text-logo" title="" />
 						<button
 							type="button"
 							onClick={() => setMenuOpen(false)}

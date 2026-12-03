@@ -87,10 +87,42 @@
 	--color-accent-contrast: var(--color-neutral-950);
 	--color-accent-subtle: var(--color-primary-100);
 
+	/* The nav mark. Follows the accent everywhere except where a page theme
+	   (below) gives the logo a colour of its own. */
+	--color-logo: var(--color-accent);
+
 	/* ---- Semantic: state ------------------------------------------------- */
 	--color-focus-ring: var(--color-primary-600);
 	--color-success: var(--color-success-500);
 	--color-success-surface: var(--color-success-100);
 	--color-danger: var(--color-danger-500);
 	--color-danger-surface: var(--color-danger-100);
+
+	/* ---- Seasonal: Christmas carols (/carols) ----------------------------- */
+	/* From the printed flyers. Used only by that page and its theme below. */
+	--color-carols-red: oklch(42.3% 0.15 25.8); /* #8e1b1d */
+	--color-carols-gold: oklch(78.2% 0.135 84.4); /* #e0b043 — 4.5:1 on red */
+}
+
+/*
+ * Page theme: carols
+ * -----------------------------------------------------------------------------
+ * The carols page carries no brand orange at all — not in its own sections and
+ * not in the site chrome around it. The nav and footer live in the root layout,
+ * outside the page, so the swap is keyed off the page's marker with :has()
+ * rather than a wrapper: while `[data-theme="carols"]` is in the document, every
+ * accent token resolves to the flyer palette instead.
+ *
+ * Red fills take a light label (8.77:1). The gold logo on the light
+ * nav (1.95:1) is the brand mark, kept on request; the mark carries an accessible name.
+ */
+:root:has([data-theme="carols"]) {
+	--color-accent: var(--color-carols-red);
+	--color-accent-hover: oklch(from var(--color-carols-red) calc(l + 0.06) c h);
+	--color-accent-pressed: oklch(from var(--color-carols-red) calc(l - 0.05) c h);
+	--color-accent-contrast: var(--color-neutral-50);
+	--color-accent-subtle: oklch(from var(--color-carols-gold) 95% 0.04 h);
+	--color-ink-accent: var(--color-carols-red);
+	--color-focus-ring: var(--color-carols-red);
+	--color-logo: var(--color-carols-gold);
 }

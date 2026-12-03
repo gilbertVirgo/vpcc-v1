@@ -50,6 +50,10 @@ const COLORS = [
 	"success-surface",
 	"danger",
 	"danger-surface",
+	"logo",
+	// seasonal
+	"carols-red",
+	"carols-gold",
 	// ramps
 	...[
 		"50",
