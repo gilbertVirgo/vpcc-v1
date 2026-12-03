@@ -4,6 +4,7 @@ export { Dialog, type DialogProps } from "./dialog";
 export { Field, FormStatus, Input, Select, Textarea, Toggle } from "./form";
 export { Icon, type IconName } from "./icon";
 export { Container, Grid, Section, Stack } from "./layout";
+export { LazyMap, type LazyMapProps } from "./lazy-map";
 export { Link } from "./link";
 export { Media, type AspectRatio } from "./media";
 export { Notice, type NoticeProps } from "./notice";

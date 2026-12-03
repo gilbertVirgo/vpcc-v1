@@ -28,8 +28,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		getLiveEvents(Date.now()),
 	]);
 
+	/* Pages built in code rather than Prismic, so no document lists them. */
+	const codeEntries = [
+		{
+			url: `${base}/carols`,
+			changeFrequency: "weekly" as const,
+			priority: 0.9,
+		},
+	];
+
 	if (pages.length === 0 && events.length === 0) {
-		return [{ url: base, lastModified: new Date(), priority: 1 }];
+		return [
+			{ url: base, lastModified: new Date(), priority: 1 },
+			...codeEntries,
+		];
 	}
 
 	const pageEntries = pages.map((page) => {
@@ -45,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		};
 	});
 
-	if (events.length === 0) return pageEntries;
+	if (events.length === 0) return [...pageEntries, ...codeEntries];
 
 	/* An event is news with a closing date on it, so it is crawled more often
 	   than a standing page and ranked above one. What's On itself is already in
@@ -57,5 +69,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		priority: 0.9,
 	}));
 
-	return [...pageEntries, ...eventEntries];
+	return [...pageEntries, ...codeEntries, ...eventEntries];
 }
