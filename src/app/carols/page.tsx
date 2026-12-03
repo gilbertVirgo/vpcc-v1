@@ -36,10 +36,22 @@ export const metadata: Metadata = {
 	description:
 		"Outdoor community carols on the Wellington Estate, E2. Sunday 13 December, 5–6pm. Carol singing, non-alcoholic mulled drinks, mince pies and a short Bible talk. All are welcome.",
 	alternates: { canonical: "/carols" },
+	/* Set in full: Next replaces the layout's openGraph and twitter objects
+	   rather than merging them. The image comes from opengraph-image.tsx. */
 	openGraph: {
+		type: "website",
+		locale: "en_GB",
+		siteName: "Victoria Park Community Church",
+		url: "/carols",
 		title: "Community Carols · Sunday 13 December",
 		description:
-			"Outdoor carols at the Sports Cage, Wellington Estate, E2. 5–6pm. All are welcome.",
+			"Outdoor carols on the Wellington Estate, E2. 5–6pm. Mulled drinks, mince pies and a short Bible talk. All are welcome.",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "Community Carols · Sunday 13 December",
+		description:
+			"Outdoor carols on the Wellington Estate, E2. 5–6pm. All are welcome.",
 	},
 };
 
