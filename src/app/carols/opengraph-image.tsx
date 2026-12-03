@@ -10,10 +10,13 @@ import { ImageResponse } from "next/og";
  * small previews to a centred square, so the title and date sit in the
  * middle. Rendered once at build time, so the raw colours below have no
  * stylesheet to come from.
+ *
+ * The date line is set in Cormorant Garamond (Google Fonts, SIL OFL),
+ * vendored as a TTF beside this file: the image renderer can't read woff2
+ * or reach Adobe Fonts, and the build shouldn't depend on the network.
  */
 
-export const alt =
-	"Outdoor Community Carols. Sunday 13 December, 5–6pm, Wellington Estate, E2.";
+export const alt = "Outdoor Community Carols. Sunday 13 December, 5–6pm.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +40,11 @@ const STARS: [number, number, number, boolean][] = [
 ];
 
 export default async function Image() {
-	const svg = await readFile(join(process.cwd(), "src/app/carols/title.svg"));
+	const dir = join(process.cwd(), "src/app/carols");
+	const [svg, serif] = await Promise.all([
+		readFile(join(dir, "title.svg")),
+		readFile(join(dir, "cormorant-garamond-600.ttf")),
+	]);
 	const title = `data:image/svg+xml;base64,${svg.toString("base64")}`;
 
 	return new ImageResponse(
@@ -71,10 +78,26 @@ export default async function Image() {
 				</svg>
 			))}
 			<img src={title} width={620} height={330} alt="" />
-			<div style={{ fontSize: 40, fontWeight: 700 }}>
-				Sunday 13 December · 5–6pm · Wellington Estate, E2
+			<div
+				style={{
+					fontFamily: "Cormorant Garamond",
+					fontSize: 52,
+					fontWeight: 600,
+				}}
+			>
+				Sunday 13 December · 5–6pm
 			</div>
 		</div>,
-		size,
+		{
+			...size,
+			fonts: [
+				{
+					name: "Cormorant Garamond",
+					data: serif,
+					weight: 600,
+					style: "normal",
+				},
+			],
+		},
 	);
 }
