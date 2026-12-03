@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import NextImage, { type StaticImageData } from "next/image";
 
+import { HERO_STARS, Sparkle, Twinkles } from "@/components/carols/twinkles";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Container, Section } from "@/components/ui/layout";
-import { LazyMap } from "@/components/ui/lazy-map";
 import { Heading, Text } from "@/components/ui/typography";
 
 import blanketPhoto from "./blanket.jpg";
@@ -88,8 +88,9 @@ export default function CarolsPage() {
 	return (
 		<main id="main" data-theme="carols">
 			{/* Hero */}
-			<section className="bg-carols-red section-y-lg text-ink-inverse">
-				<Container className="flex flex-col items-center gap-6 text-center sm:gap-8">
+			<section className="relative overflow-hidden bg-carols-red section-y-lg text-ink-inverse">
+				<Twinkles stars={HERO_STARS} />
+				<Container className="relative flex flex-col items-center gap-6 text-center sm:gap-8">
 					<Text tone="inverse" weight="bold">
 						{WHEN}
 					</Text>
@@ -102,7 +103,6 @@ export default function CarolsPage() {
 							className="h-auto w-full"
 						/>
 					</h1>
-					<Text tone="inverse">{WHERE}</Text>
 					<div className="flex flex-wrap justify-center gap-3">
 						<Button
 							href="#directions"
@@ -125,20 +125,52 @@ export default function CarolsPage() {
 			</section>
 
 			{/* What to expect */}
-			<Section id="whats-happening" spacing="lg">
+			<Section
+				id="whats-happening"
+				spacing="lg"
+				className="max-xs:bg-surface-inverse max-xs:text-ink-inverse"
+			>
 				<Container className="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-16">
 					<div className="flex flex-col gap-5">
-						<Heading as="h2" size="h1">
-							An hour of carols, outdoors, on the Wellington
-							Estate
+						<Heading
+							as="h2"
+							size="h1"
+							className="max-xs:text-ink-inverse"
+						>
+							An hour of carols, outdoors
 						</Heading>
-						<Text size="lg" tone="secondary">
+						<Text
+							size="lg"
+							tone="secondary"
+							className="max-xs:text-ink-inverse/75"
+						>
 							Come as you are, bring friends and family, and sing
 							in Christmas with your neighbours.
 						</Text>
 					</div>
 
-					<ul className="grid grid-cols-1 gap-4 xs:grid-cols-2">
+					{/* Phones: a plain list on black (the whole section goes
+					    dark). The photos only earn their space two to a row. */}
+					<ul className="flex flex-col gap-6 xs:hidden">
+						{HIGHLIGHTS.map((item) => (
+							<li
+								key={item.title}
+								className="flex items-start gap-3.5"
+							>
+								<Sparkle className="mt-1 size-4.5 shrink-0 text-carols-gold" />
+								<div className="flex flex-col gap-1">
+									<Heading as="h3" size="h4" tone="inverse">
+										{item.title}
+									</Heading>
+									<Text tone="inverse" className="opacity-80">
+										{item.body}
+									</Text>
+								</div>
+							</li>
+						))}
+					</ul>
+
+					<ul className="hidden grid-cols-2 gap-4 xs:grid">
 						{HIGHLIGHTS.map((item) => (
 							<li
 								key={item.title}
@@ -184,9 +216,6 @@ export default function CarolsPage() {
 								</Text>
 								<Text as="dd" weight="bold">
 									Sports Cage, Wellington Estate, London E2
-								</Text>
-								<Text as="dd" size="sm" tone="muted">
-									No postcode. Pin: 51.533779, -0.053342
 								</Text>
 							</div>
 							<div className="flex flex-col gap-1">
@@ -239,11 +268,14 @@ export default function CarolsPage() {
 						</div>
 					</div>
 
-					<LazyMap
-						src={MAP_EMBED}
-						title="Map showing the Sports Cage, Wellington Estate"
-						className="aspect-[16/10] bg-surface-raised"
-					/>
+					<div className="aspect-[16/10] overflow-hidden rounded-lg border border-line bg-surface-raised">
+						<iframe
+							src={MAP_EMBED}
+							title="Map showing the Sports Cage, Wellington Estate"
+							referrerPolicy="no-referrer-when-downgrade"
+							className="h-full w-full border-0"
+						/>
+					</div>
 				</Container>
 			</Section>
 

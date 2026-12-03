@@ -267,3 +267,18 @@
 		}
 	}
 }
+
+/* Carols sparkles — see src/components/carols/twinkles.tsx. */
+@keyframes twinkle {
+	0%,
+	100% {
+		opacity: 0.15;
+	}
+	50% {
+		opacity: 0.9;
+	}
+}
+
+@utility animate-twinkle {
+	animation: twinkle 3s var(--ease-linear) infinite;
+}
